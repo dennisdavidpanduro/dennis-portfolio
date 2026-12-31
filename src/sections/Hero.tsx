@@ -147,7 +147,7 @@ export default function Hero() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1, duration: 0.8 }}
       >
-        <strong>2026</strong>
+        <strong>2027</strong>
         <span>Diseño gráfico & digital</span>
       </motion.div>
 
