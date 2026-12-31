@@ -16,7 +16,6 @@ function useTypingEffect(words: string[]) {
 
   useEffect(() => {
     const currentWord = words[wordIndex];
-
     let delay = deleting ? 40 : 85;
 
     if (!deleting && displayedText === currentWord) {
@@ -78,6 +77,7 @@ export default function Hero() {
       <div className="hero-editorial__grid" />
 
       <div className="hero-decoration hero-decoration--dots" />
+
       <div className="hero-decoration hero-decoration--waves">
         <svg viewBox="0 0 220 180" fill="none">
           <path d="M-20 10 C30 10 25 125 85 125 C145 125 125 -5 190 -5" />
@@ -87,9 +87,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-decoration hero-decoration--star">✳</div>
-
       <div className="hero-decoration hero-decoration--small-star">✳</div>
-
       <div className="hero-decoration hero-decoration--orbit" />
 
       <div className="hero-particles">

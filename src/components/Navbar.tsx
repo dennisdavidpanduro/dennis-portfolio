@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -28,7 +29,11 @@ export default function Navbar() {
 
         <nav className="navbar__links" aria-label="Navegación principal">
           {navigation.map((item) => (
-            <a href={item.href} key={item.href} className="navbar__link">
+            <a
+              href={item.href}
+              key={item.href}
+              className="navbar__link"
+            >
               {item.name}
             </a>
           ))}
@@ -59,7 +64,11 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
           >
             {navigation.map((item) => (
-              <a href={item.href} key={item.href} onClick={navigate}>
+              <a
+                href={item.href}
+                key={item.href}
+                onClick={navigate}
+              >
                 {item.name}
                 <ArrowUpRight size={17} />
               </a>
