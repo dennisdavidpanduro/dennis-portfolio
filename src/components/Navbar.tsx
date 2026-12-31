@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navigation = [
@@ -21,20 +21,21 @@ export default function Navbar() {
   return (
     <motion.header
       className="navbar"
-      initial={{ opacity: 0, y: -35 }}
+      initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="navbar__inner container">
+      <div className="navbar__inner">
         <a
           href="#inicio"
           className="navbar__logo"
           onClick={() => navigate("#inicio")}
+          aria-label="Ir al inicio"
         >
-          <span className="navbar__logo-name">
+          <span className="navbar__logo-symbol">
             D<span>.</span>P
           </span>
-          <small>DESIGN PORTFOLIO</small>
+          <span className="navbar__logo-caption">DESIGN PORTFOLIO</span>
         </a>
 
         <nav className="navbar__links" aria-label="Navegación principal">
@@ -42,16 +43,24 @@ export default function Navbar() {
             <a
               href={item.href}
               key={item.href}
-              className={active === item.href ? "is-active" : ""}
+              className={`navbar__link ${
+                active === item.href ? "is-active" : ""
+              }`}
               onClick={() => navigate(item.href)}
             >
-              <span className="navbar__number">0{index + 1}</span>
-              {item.name}
+              <span className="navbar__link-number">0{index + 1}</span>
+
+              <span>{item.name}</span>
+
               {active === item.href && (
                 <motion.span
-                  className="navbar__active-indicator"
-                  layoutId="navbar-active"
-                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                  className="navbar__link-indicator"
+                  layoutId="navbar-indicator"
+                  transition={{
+                    type: "spring",
+                    stiffness: 380,
+                    damping: 30,
+                  }}
                 />
               )}
             </a>
@@ -63,17 +72,19 @@ export default function Navbar() {
           className="navbar__contact"
           onClick={() => navigate("#contacto")}
         >
-          <span>CONTACTO</span>
-          <ArrowUpRight size={17} />
+          <span>HABLEMOS</span>
+          <span className="navbar__contact-icon">
+            <ArrowUpRight size={16} />
+          </span>
         </a>
 
         <button
           className="navbar__menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((previous) => !previous)}
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
 
@@ -81,27 +92,31 @@ export default function Navbar() {
         {menuOpen && (
           <motion.nav
             className="navbar__mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: -10, height: 0 }}
+            animate={{ opacity: 1, y: 0, height: "auto" }}
+            exit={{ opacity: 0, y: -10, height: 0 }}
+            transition={{ duration: 0.25 }}
+            aria-label="Navegación móvil"
           >
             {navigation.map((item, index) => (
               <motion.a
                 href={item.href}
                 key={item.href}
-                initial={{ opacity: 0, x: -15 }}
+                initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.07 }}
+                transition={{ delay: index * 0.06 }}
                 onClick={() => navigate(item.href)}
               >
-                <span>0{index + 1}</span>
+                <span className="navbar__mobile-number">0{index + 1}</span>
                 {item.name}
                 <ArrowUpRight size={17} />
               </motion.a>
             ))}
+
             <a href="#contacto" onClick={() => navigate("#contacto")}>
-              Contacto <ArrowUpRight size={17} />
+              <span className="navbar__mobile-number">05</span>
+              Contacto
+              <ArrowUpRight size={17} />
             </a>
           </motion.nav>
         )}

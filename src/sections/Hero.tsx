@@ -1,181 +1,204 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-const textReveal = {
-  hidden: { opacity: 0, y: 55 },
+const roles = [
+  "Diseñador Gráfico",
+  "Diseñador Digital",
+  "Diseñador Paid Media",
+  "Diseñador UX/UI",
+  "Diseñador Web",
+];
+
+const introduction =
+  "Desarrollo piezas publicitarias, campañas digitales y recursos visuales. Combino creatividad, comunicación visual y conocimientos digitales para crear soluciones alineadas con cada marca.";
+
+function useTypingEffect(words: string[]) {
+  const [wordIndex, setWordIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+
+    let delay = deleting ? 40 : 85;
+
+    if (!deleting && displayedText === currentWord) {
+      delay = 1500;
+    }
+
+    if (deleting && displayedText === "") {
+      delay = 350;
+    }
+
+    const timeout = window.setTimeout(() => {
+      if (!deleting && displayedText === currentWord) {
+        setDeleting(true);
+        return;
+      }
+
+      if (deleting && displayedText === "") {
+        setDeleting(false);
+        setWordIndex((previous) => (previous + 1) % words.length);
+        return;
+      }
+
+      if (deleting) {
+        setDisplayedText(currentWord.slice(0, displayedText.length - 1));
+      } else {
+        setDisplayedText(currentWord.slice(0, displayedText.length + 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [displayedText, deleting, wordIndex, words]);
+
+  return displayedText;
+}
+
+const reveal = {
+  hidden: { opacity: 0, y: 25 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.85,
+      duration: 0.75,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
 
-const areas = ["Diseño gráfico", "Paid Media", "Diseño web", "UX/UI"];
-
 export default function Hero() {
+  const currentRole = useTypingEffect(roles);
+
   return (
     <section className="hero-editorial" id="inicio">
+      <div className="hero-editorial__ambient" />
       <div className="hero-editorial__grid" />
 
-      <motion.div
-        className="hero-editorial__decoration hero-editorial__decoration--circle"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-      />
-
-      <motion.div
-        className="hero-editorial__decoration hero-editorial__decoration--asterisk"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-      >
-        <Asterisk size={48} />
-      </motion.div>
-
-      <div className="hero-editorial__container">
+      <div className="hero-centered">
         <motion.div
-          className="hero-editorial__top"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          className="hero-centered__eyebrow"
+          variants={reveal}
+          initial="hidden"
+          animate="visible"
         >
-          <div className="hero-editorial__label">
-            <span className="hero-editorial__dot" />
-            PORTFOLIO PERSONAL
-            <span className="hero-editorial__slash">/</span>
-            LIMA, PERÚ
-          </div>
-
-          <span className="hero-editorial__year">
-            DISEÑO Y COMUNICACIÓN VISUAL — 2026
+          <span className="hero-centered__status">
+            <span />
+            PORTAFOLIO PERSONAL
           </span>
+
+          <span className="hero-centered__location">LIMA, PERÚ</span>
         </motion.div>
 
-        <div className="hero-editorial__headline">
-          <motion.h1
-            className="hero-editorial__name"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: 0.15 },
+        <motion.div
+          className="hero-centered__greeting"
+          variants={reveal}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.15 }}
+        >
+          HOLA, SOY
+        </motion.div>
+
+        <motion.h1
+          className="hero-centered__name"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: 0.16,
+                delayChildren: 0.25,
               },
-            }}
-          >
-            <motion.span variants={textReveal}>Dennis David</motion.span>
-            <motion.span
-              className="hero-editorial__surname"
-              variants={textReveal}
-            >
-              Panduro <span className="hero-editorial__lime">Pizarro.</span>
-            </motion.span>
-          </motion.h1>
+            },
+          }}
+        >
+          <motion.span variants={reveal}>Dennis David</motion.span>
 
-          <motion.div
-            className="hero-editorial__underline"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
-          />
-        </div>
-
-        <div className="hero-editorial__content">
-          <motion.div
-            className="hero-editorial__intro"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: 0.15, delayChildren: 0.65 },
-              },
-            }}
-          >
-            <motion.span className="hero-editorial__role" variants={textReveal}>
-              DISEÑADOR GRÁFICO <span>&</span> DIGITAL
-            </motion.span>
-
-            <motion.p variants={textReveal}>
-              Diseñador digital con experiencia en piezas publicitarias,
-              campañas de Paid Media, diseño web y comunicación visual. Combino
-              creatividad y conocimientos digitales para desarrollar soluciones
-              visuales alineadas con cada marca.
-            </motion.p>
-
-            <motion.div
-              className="hero-editorial__buttons"
-              variants={textReveal}
-            >
-              <a href="#experiencia" className="hero-editorial__primary">
-                MI EXPERIENCIA
-                <ArrowUpRight size={18} />
-              </a>
-
-              <a href="#sobre-mi" className="hero-editorial__secondary">
-                CONOCE MI PERFIL
-                <span>↗</span>
-              </a>
-            </motion.div>
-          </motion.div>
-
-          <motion.aside
-            className="hero-editorial__side-note"
-            initial={{ opacity: 0, x: 35 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-          >
-            <span className="hero-editorial__side-index">01</span>
-            <div>
-              <span>MI PERFIL PROFESIONAL</span>
-              <strong>Diseño con</strong>
-              <strong>intención visual.</strong>
-              <small>Creatividad · Estrategia · Digital</small>
-            </div>
-          </motion.aside>
-        </div>
+          <motion.span className="hero-centered__surname" variants={reveal}>
+            Panduro Pizarro<span>.</span>
+          </motion.span>
+        </motion.h1>
 
         <motion.div
-          className="hero-editorial__expertise"
+          className="hero-centered__profession"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.2 }}
+          transition={{ delay: 0.75, duration: 0.6 }}
         >
-          <span className="hero-editorial__expertise-label">
-            ÁREAS DE CONOCIMIENTO
+          <span className="hero-centered__profession-label">
+            MI PERFIL PROFESIONAL
           </span>
 
-          <div className="hero-editorial__expertise-items">
-            {areas.map((area, index) => (
-              <motion.span
-                key={area}
-                whileHover={{ y: -4, color: "#D7F36A" }}
-                transition={{ duration: 0.2 }}
-              >
-                <small>0{index + 1}</small>
-                {area}
-              </motion.span>
-            ))}
+          <div
+            className="hero-centered__typing"
+            aria-label="Especialidades profesionales"
+          >
+            <span>{currentRole}</span>
+            <span className="hero-centered__cursor">|</span>
           </div>
         </motion.div>
 
-        <div className="hero-editorial__footer">
-          <span>DP — DISEÑADOR DIGITAL</span>
+        <motion.p
+          className="hero-centered__description"
+          variants={reveal}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.9 }}
+        >
+          {introduction}
+        </motion.p>
 
-          <a href="#experiencia">
-            DESCUBRE MI TRAYECTORIA
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              <ArrowDown size={15} />
-            </motion.span>
+        <motion.div
+          className="hero-centered__actions"
+          variants={reveal}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 1.05 }}
+        >
+          <a href="#experiencia" className="hero-centered__primary">
+            CONOCE MI EXPERIENCIA
+            <ArrowUpRight size={18} />
           </a>
 
-          <span>BASED IN LIMA, PERÚ</span>
-        </div>
+          <a href="#sobre-mi" className="hero-centered__secondary">
+            CONOCE MI PERFIL
+            <ArrowUpRight size={17} />
+          </a>
+        </motion.div>
+
+        <motion.div
+          className="hero-centered__specialties"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.25, duration: 0.6 }}
+        >
+          <span>DISEÑO GRÁFICO</span>
+          <i />
+          <span>PAID MEDIA</span>
+          <i />
+          <span>DISEÑO WEB</span>
+          <i />
+          <span>UX/UI</span>
+        </motion.div>
+
+        <motion.a
+          href="#experiencia"
+          className="hero-centered__scroll"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+        >
+          <span>EXPLORAR PORTAFOLIO</span>
+          <motion.span
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            <ArrowDown size={16} />
+          </motion.span>
+        </motion.a>
       </div>
     </section>
   );
