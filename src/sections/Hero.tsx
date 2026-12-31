@@ -1,73 +1,88 @@
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
 
-const reveal = {
-  hidden: { opacity: 0, y: 25 },
+const textReveal = {
+  hidden: { opacity: 0, y: 55 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" as const },
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
   },
 };
+
+const areas = ["Diseño gráfico", "Paid Media", "Diseño web", "UX/UI"];
 
 export default function Hero() {
   return (
     <section className="hero-editorial" id="inicio">
+      <div className="hero-editorial__grid" />
+
+      <motion.div
+        className="hero-editorial__decoration hero-editorial__decoration--circle"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+      />
+
+      <motion.div
+        className="hero-editorial__decoration hero-editorial__decoration--asterisk"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+      >
+        <Asterisk size={48} />
+      </motion.div>
+
       <div className="hero-editorial__container">
-        {/* Encabezado */}
         <motion.div
           className="hero-editorial__top"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.12 } },
-          }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
         >
-          <motion.div variants={reveal}>
-            <span className="hero-editorial__label">
-              <span className="hero-editorial__dot" />
-              PORTFOLIO PERSONAL · LIMA, PERÚ
-            </span>
-          </motion.div>
+          <div className="hero-editorial__label">
+            <span className="hero-editorial__dot" />
+            PORTFOLIO PERSONAL
+            <span className="hero-editorial__slash">/</span>
+            LIMA, PERÚ
+          </div>
 
-          <motion.span className="hero-editorial__year" variants={reveal}>
-            DISEÑO CON PROPÓSITO — 2026
-          </motion.span>
+          <span className="hero-editorial__year">
+            DISEÑO Y COMUNICACIÓN VISUAL — 2026
+          </span>
         </motion.div>
 
-        {/* Nombre */}
-        <motion.div
-          className="hero-editorial__headline"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-            },
-          }}
-        >
-          <motion.h1 variants={reveal}>Dennis David</motion.h1>
+        <div className="hero-editorial__headline">
+          <motion.h1
+            className="hero-editorial__name"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.15 },
+              },
+            }}
+          >
+            <motion.span variants={textReveal}>Dennis David</motion.span>
+            <motion.span
+              className="hero-editorial__surname"
+              variants={textReveal}
+            >
+              Panduro <span className="hero-editorial__lime">Pizarro.</span>
+            </motion.span>
+          </motion.h1>
 
-          <motion.div className="hero-editorial__surname" variants={reveal}>
-            <h1>Panduro</h1>
+          <motion.div
+            className="hero-editorial__underline"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, delay: 0.9 }}
+          />
+        </div>
 
-            <motion.div
-              className="hero-editorial__accent"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1, delay: 0.9 }}
-            />
-
-            <h1 className="hero-editorial__lime">
-              Pizarro<span>.</span>
-            </h1>
-          </motion.div>
-        </motion.div>
-
-        {/* Información inferior */}
-        <div className="hero-editorial__bottom">
+        <div className="hero-editorial__content">
           <motion.div
             className="hero-editorial__intro"
             initial="hidden"
@@ -75,83 +90,92 @@ export default function Hero() {
             variants={{
               hidden: {},
               visible: {
-                transition: { staggerChildren: 0.15, delayChildren: 0.7 },
+                transition: { staggerChildren: 0.15, delayChildren: 0.65 },
               },
             }}
           >
-            <motion.span className="hero-editorial__subtitle" variants={reveal}>
-              DISEÑADOR GRÁFICO / UX/UI / WEB
+            <motion.span className="hero-editorial__role" variants={textReveal}>
+              DISEÑADOR GRÁFICO <span>&</span> DIGITAL
             </motion.span>
 
-            <motion.p variants={reveal}>
-              Transformo ideas en experiencias visuales y digitales. Combino
-              diseño, estrategia y tecnología para crear soluciones que conectan
-              marcas con personas.
+            <motion.p variants={textReveal}>
+              Diseñador digital con experiencia en piezas publicitarias,
+              campañas de Paid Media, diseño web y comunicación visual. Combino
+              creatividad y conocimientos digitales para desarrollar soluciones
+              visuales alineadas con cada marca.
             </motion.p>
 
-            <motion.div className="hero-editorial__buttons" variants={reveal}>
-              <a href="#proyectos" className="hero-editorial__primary">
-                Explorar proyectos
+            <motion.div
+              className="hero-editorial__buttons"
+              variants={textReveal}
+            >
+              <a href="#experiencia" className="hero-editorial__primary">
+                MI EXPERIENCIA
                 <ArrowUpRight size={18} />
               </a>
 
-              <a href="#contacto" className="hero-editorial__secondary">
-                Hablemos
+              <a href="#sobre-mi" className="hero-editorial__secondary">
+                CONOCE MI PERFIL
+                <span>↗</span>
               </a>
             </motion.div>
           </motion.div>
 
-          <motion.div
-            className="hero-editorial__specialties"
-            initial={{ opacity: 0, x: 25 }}
+          <motion.aside
+            className="hero-editorial__side-note"
+            initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
           >
-            <span className="hero-editorial__specialties-label">
-              MI ENFOQUE
-            </span>
-
-            <div className="hero-editorial__specialty">
-              <span>01</span>
-              <strong>Visual Design</strong>
-              <ArrowUpRight size={16} />
+            <span className="hero-editorial__side-index">01</span>
+            <div>
+              <span>MI PERFIL PROFESIONAL</span>
+              <strong>Diseño con</strong>
+              <strong>intención visual.</strong>
+              <small>Creatividad · Estrategia · Digital</small>
             </div>
-
-            <div className="hero-editorial__specialty">
-              <span>02</span>
-              <strong>Digital Experience</strong>
-              <ArrowUpRight size={16} />
-            </div>
-
-            <div className="hero-editorial__specialty">
-              <span>03</span>
-              <strong>Creative Advertising</strong>
-              <ArrowUpRight size={16} />
-            </div>
-
-            <div className="hero-editorial__specialty-note">
-              <Sparkles size={15} />
-              Ideas into meaningful design.
-            </div>
-          </motion.div>
+          </motion.aside>
         </div>
 
-        {/* Cierre */}
         <motion.div
-          className="hero-editorial__footer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3 }}
+          className="hero-editorial__expertise"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.2 }}
         >
-          <span>GRAPHIC DESIGN · UX/UI · DIGITAL</span>
+          <span className="hero-editorial__expertise-label">
+            ÁREAS DE CONOCIMIENTO
+          </span>
 
-          <a href="#sobre-mi">
-            DESCUBRE MÁS
-            <ArrowDown size={15} />
+          <div className="hero-editorial__expertise-items">
+            {areas.map((area, index) => (
+              <motion.span
+                key={area}
+                whileHover={{ y: -4, color: "#D7F36A" }}
+                transition={{ duration: 0.2 }}
+              >
+                <small>0{index + 1}</small>
+                {area}
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
+
+        <div className="hero-editorial__footer">
+          <span>DP — DISEÑADOR DIGITAL</span>
+
+          <a href="#experiencia">
+            DESCUBRE MI TRAYECTORIA
+            <motion.span
+              animate={{ y: [0, 5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <ArrowDown size={15} />
+            </motion.span>
           </a>
 
-          <span>DP — 001</span>
-        </motion.div>
+          <span>BASED IN LIMA, PERÚ</span>
+        </div>
       </div>
     </section>
   );
