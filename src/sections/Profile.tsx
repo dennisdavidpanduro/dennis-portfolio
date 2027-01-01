@@ -155,12 +155,10 @@ function ProgramLogo({ name }: { name: LogoName }) {
               fill="#0065A9"
               d="M123.471 13.82 97.097 1.12A7.973 7.973 0 0 0 88 2.668L1.662 81.387a5.333 5.333 0 0 0 .006 7.887l7.052 6.411a5.333 5.333 0 0 0 6.811.303l103.971-78.875c3.488-2.646 8.498-.158 8.498 4.22v-.306a8.001 8.001 0 0 0-4.529-7.208Z"
             />
-
             <path
               fill="#007ACC"
               d="m123.471 114.181-26.374 12.698A7.973 7.973 0 0 1 88 125.333L1.662 46.613a5.333 5.333 0 0 1 .006-7.887l7.052-6.411a5.333 5.333 0 0 1 6.811-.303l103.971 78.874c3.488 2.647 8.498.159 8.498-4.219v.306a8.001 8.001 0 0 1-4.529 7.208Z"
             />
-
             <path
               fill="#1F9CF0"
               d="M97.098 126.882A7.977 7.977 0 0 1 88 125.333c2.952 2.952 8 .861 8-3.314V5.98c0-4.175-5.048-6.266-8-3.313a7.977 7.977 0 0 1 9.098-1.549L123.467 13.8A8 8 0 0 1 128 21.01v85.982a8 8 0 0 1-4.533 7.21l-26.369 12.681Z"
@@ -174,17 +172,13 @@ function ProgramLogo({ name }: { name: LogoName }) {
 function Profile() {
   return (
     <section className="profile-editorial" id="sobre-mi">
-      <div className="profile-editorial__decoration" aria-hidden="true">
-        <span>✳</span>
-      </div>
-
       <div className="profile-editorial__container">
         <motion.div
           className="profile-editorial__eyebrow"
-          initial={{ opacity: 0, x: -25 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
           <span className="profile-editorial__eyebrow-line" />
           <span>Sobre mí</span>
@@ -195,29 +189,33 @@ function Profile() {
 
           <motion.div
             className="profile-editorial__intro"
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.18 }}
             transition={{
-              duration: 0.9,
+              duration: 0.8,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
             <motion.span
               className="profile-editorial__greeting"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.12, duration: 0.65 }}
+              transition={{ delay: 0.12, duration: 0.55 }}
             >
               ¡Hola! Soy
             </motion.span>
 
             <motion.h2
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.8 }}
+              transition={{
+                delay: 0.2,
+                duration: 0.75,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               Dennis David
               <br />
@@ -226,10 +224,10 @@ function Profile() {
 
             <motion.div
               className="profile-editorial__profession"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.32, duration: 0.65 }}
+              transition={{ delay: 0.32, duration: 0.55 }}
             >
               <span />
               DISEÑADOR GRÁFICO & DIGITAL
@@ -237,10 +235,10 @@ function Profile() {
 
             <motion.div
               className="profile-editorial__description"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.42, duration: 0.7 }}
+              transition={{ delay: 0.4, duration: 0.65 }}
             >
               <p>
                 Me interesa transformar ideas en soluciones visuales que
@@ -258,12 +256,12 @@ function Profile() {
 
             <motion.div
               className="profile-editorial__signature"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.55, duration: 0.65 }}
+              transition={{ delay: 0.52, duration: 0.55 }}
             >
-              Creatividad con intención.
+              <span>Creatividad con intención.</span>
               <ArrowUpRight size={18} />
             </motion.div>
           </motion.div>
@@ -272,12 +270,12 @@ function Profile() {
 
           <motion.aside
             className="profile-editorial__programs"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{
-              duration: 0.9,
-              delay: 0.1,
+              duration: 0.8,
+              delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -288,8 +286,6 @@ function Profile() {
                   Programas<span>.</span>
                 </h3>
               </div>
-
-              <span className="profile-editorial__programs-symbol">✳</span>
             </div>
 
             <p className="profile-editorial__programs-description">
@@ -302,18 +298,16 @@ function Profile() {
                 <motion.article
                   className="profile-editorial__program"
                   key={program.name}
-                  initial={{ opacity: 0, y: 22 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.55,
-                    delay: 0.18 + index * 0.08,
+                    duration: 0.45,
+                    delay: 0.12 + index * 0.065,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
-                  whileHover={{
-                    y: -5,
-                    x: 3,
-                  }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.99 }}
                 >
                   <div className="profile-editorial__program-logo">
                     <ProgramLogo name={program.logo} />
@@ -339,14 +333,12 @@ function Profile() {
           </motion.aside>
         </div>
 
-        {/* PIE DE SECCIÓN */}
-
         <motion.div
           className="profile-editorial__footer"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
         >
           <span>DISEÑO · CREATIVIDAD · TECNOLOGÍA</span>
           <strong>DP.</strong>
