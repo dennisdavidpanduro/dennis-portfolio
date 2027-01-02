@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
   MotionConfig,
   useInView,
+  useMotionValue,
+  useSpring,
   useReducedMotion,
   type Variants,
 } from "framer-motion";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import type { TouchEvent } from "react";
+import type { PointerEvent, TouchEvent } from "react";
+import { createPortal } from "react-dom";
 import "./Projects.css";
 
 type ImageOrientation = "square" | "wide" | "portrait";
@@ -84,7 +87,7 @@ const agencyGroups: Agency[] = [
         id: "siloe-inmobiliaria",
         title: "Siloé Inmobiliaria",
         summary:
-          "Desarrollo de piezas publicitarias para comunicar propuestas inmobiliarias, oportunidades de inversión y estilo de vida.",
+          "Desarrollo de piezas publicitarias para comunicar propuestas inmobiliarias, oportunidades de inversión y estilo de vida. Cada pieza busca destacar el mensaje principal y mantener la identidad de la marca.",
         disciplines: ["Diseño gráfico", "Publicidad digital"],
         tools: [
           {
@@ -120,7 +123,7 @@ const agencyGroups: Agency[] = [
         id: "algarrobo-cayalti",
         title: "El Algarrobo de Cayaltí",
         summary:
-          "Comunicación visual para presentar el proyecto, sus atractivos, su entorno y referencias de ubicación.",
+          "Comunicación visual para presentar el proyecto, sus atractivos, su entorno y referencias de ubicación, como la ruta desde Chiclayo y los lugares cercanos de Zaña.",
         disciplines: ["Diseño gráfico", "Campañas digitales"],
         tools: [
           {
@@ -256,45 +259,61 @@ const copyVariants: Variants = {
 
 const cardTargets = {
   farPrevious: {
-    x: "-110%",
+    x: "-104%",
     y: "-50%",
-    scale: 0.48,
-    opacity: 0.2,
-    filter: "blur(12px) brightness(0.72)",
+    rotateY: 34,
+    scale: 0.44,
+    opacity: 0.5,
+    filter: "blur(7px) brightness(0.6)",
     zIndex: 0,
   },
   previous: {
-    x: "-85%",
+    x: "-95%",
     y: "-50%",
-    scale: 0.69,
-    opacity: 0.52,
-    filter: "blur(7px) brightness(0.8)",
+    rotateY: 24,
+    scale: 0.62,
+    opacity: 0.9,
+    filter: "blur(4px) brightness(0.75)",
     zIndex: 1,
   },
   active: {
     x: "-50%",
     y: "-50%",
+    rotateY: 0,
     scale: 1,
     opacity: 1,
     filter: "blur(0px) brightness(1)",
     zIndex: 5,
   },
   next: {
-    x: "-15%",
+    x: "-5%",
     y: "-50%",
-    scale: 0.69,
-    opacity: 0.52,
-    filter: "blur(7px) brightness(0.8)",
+    rotateY: -24,
+    scale: 0.62,
+    opacity: 0.9,
+    filter: "blur(4px) brightness(0.75)",
     zIndex: 1,
   },
   farNext: {
-    x: "10%",
+    x: "4%",
     y: "-50%",
-    scale: 0.48,
-    opacity: 0.2,
-    filter: "blur(12px) brightness(0.72)",
+    rotateY: -34,
+    scale: 0.44,
+    opacity: 0.5,
+    filter: "blur(7px) brightness(0.6)",
     zIndex: 0,
   },
+};
+
+// El visor desliza la imagen según la dirección elegida
+const viewerVariants: Variants = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 90, scale: 0.9 }),
+  center: { opacity: 1, x: 0, scale: 1 },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction * -90,
+    scale: 0.94,
+  }),
 };
 
 /* =========================================
@@ -318,6 +337,34 @@ function getAgency(projectId: string): Agency | undefined {
 }
 
 /* =========================================
+   TEXTO ANIMADO PALABRA POR PALABRA
+========================================= */
+
+function RevealWords({
+  text,
+  delay = 0,
+  step = 0.08,
+}: {
+  text: string;
+  delay?: number;
+  step?: number;
+}) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={`${word}-${index}`}>
+      <span className="projects__word">
+        <motion.span
+          initial={{ y: "115%" }}
+          animate={{ y: "0%" }}
+          transition={{ duration: 0.7, ease, delay: delay + index * step }}
+        >
+          {word}
+        </motion.span>
+      </span>{" "}
+    </Fragment>
+  ));
+}
+
+/* =========================================
    COMPONENTE PRINCIPAL
 ========================================= */
 
@@ -325,6 +372,14 @@ function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const [selectedImage, setSelectedImage] = useState<SelectedImage>(null);
+
+  const [direction, setDirection] = useState(0);
+
+  // Inclinación 3D de la imagen central siguiendo el cursor
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 140, damping: 18 });
+  const rotateY = useSpring(tiltY, { stiffness: 140, damping: 18 });
 
   const touchStartX = useRef<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -436,11 +491,24 @@ function Projects() {
     }
   };
 
+  const handleTilt = (event: PointerEvent<HTMLSpanElement>) => {
+    if (event.pointerType !== "mouse" || prefersReducedMotion) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    tiltY.set(((event.clientX - box.left) / box.width - 0.5) * 12);
+    tiltX.set(((event.clientY - box.top) / box.height - 0.5) * -10);
+  };
+
+  const resetTilt = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   /* =========================================
      VISOR AMPLIADO
   ========================================= */
 
-  const moveLightbox = useCallback((direction: number) => {
+  const moveLightbox = useCallback((step: number) => {
+    setDirection(step);
     setSelectedImage((current) => {
       if (!current) return current;
 
@@ -452,7 +520,7 @@ function Projects() {
 
       return {
         ...current,
-        index: (current.index + direction + total) % total,
+        index: (current.index + step + total) % total,
       };
     });
   }, []);
@@ -526,6 +594,8 @@ function Projects() {
   ];
 
   const openActiveImage = () => {
+    setDirection(0);
+    resetTilt();
     setSelectedImage({
       projectId: activeSlide.projectId,
       index: activeSlide.imageIndex,
@@ -563,9 +633,7 @@ function Projects() {
             </div>
 
             <h2>
-              Proyectos que
-              <br />
-              <span>cuentan historias.</span>
+              Mis <span>proyectos.</span>
             </h2>
           </motion.header>
 
@@ -596,27 +664,17 @@ function Projects() {
                     animate="enter"
                     exit="exit"
                   >
-                    <motion.h3
-                      initial={{
-                        opacity: 0,
-                        y: 20,
-                        filter: "blur(8px)",
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                        filter: "blur(0px)",
-                      }}
-                      transition={{
-                        duration: 0.72,
-                        ease,
-                        delay: 0.08,
-                      }}
-                    >
-                      {activeAgency.name}
+                    <motion.h3>
+                      <RevealWords text={activeAgency.name} delay={0.1} />
                     </motion.h3>
 
-                    <p>{activeAgency.description}</p>
+                    <p>
+                      <RevealWords
+                        text={activeAgency.description}
+                        delay={0.2}
+                        step={0.018}
+                      />
+                    </p>
                   </motion.div>
                 </AnimatePresence>
               </motion.div>
@@ -654,28 +712,16 @@ function Projects() {
                     <span>{String(activeProjectNumber).padStart(2, "0")}</span>
                   </div>
 
-                  <motion.h4
-                    initial={{
-                      opacity: 0,
-                      y: 18,
-                      filter: "blur(8px)",
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      filter: "blur(0px)",
-                    }}
-                    transition={{
-                      duration: 0.65,
-                      ease,
-                      delay: 0.12,
-                    }}
-                  >
-                    {activeProject.title}
+                  <motion.h4>
+                    <RevealWords text={activeProject.title} delay={0.12} />
                   </motion.h4>
 
                   <p className="projects__project-description">
-                    {activeProject.summary}
+                    <RevealWords
+                      text={activeProject.summary}
+                      delay={0.3}
+                      step={0.016}
+                    />
                   </p>
 
                   <div className="projects__disciplines">
@@ -772,18 +818,17 @@ function Projects() {
                       whileHover={{
                         scale:
                           position === "active"
-                            ? 1.035
+                            ? 1.03
                             : position === "previous" || position === "next"
-                              ? 0.74
-                              : 0.53,
-
+                              ? 0.66
+                              : 0.47,
                         filter:
                           position === "active"
                             ? "blur(0px) brightness(1.08)"
-                            : "blur(4px) brightness(1.05)",
+                            : "blur(2px) brightness(1)",
                       }}
                       whileTap={{
-                        scale: position === "active" ? 0.98 : 0.65,
+                        scale: position === "active" ? 0.98 : 0.6,
                       }}
                       exit={{
                         opacity: 0,
@@ -812,12 +857,25 @@ function Projects() {
                       }
                       tabIndex={position === "active" ? 0 : -1}
                     >
-                      <img
-                        src={slide.image.src}
-                        alt={position === "active" ? slide.image.alt : ""}
-                        draggable="false"
-                        loading={position === "active" ? "eager" : "lazy"}
-                      />
+                      <motion.span
+                        className="projects__visual-tilt"
+                        style={
+                          position === "active"
+                            ? { rotateX, rotateY }
+                            : { rotateX: 0, rotateY: 0 }
+                        }
+                        onPointerMove={
+                          position === "active" ? handleTilt : undefined
+                        }
+                        onPointerLeave={resetTilt}
+                      >
+                        <img
+                          src={slide.image.src}
+                          alt={position === "active" ? slide.image.alt : ""}
+                          draggable="false"
+                          loading={position === "active" ? "eager" : "lazy"}
+                        />
+                      </motion.span>
                     </motion.button>
                   ))}
                 </AnimatePresence>
@@ -834,6 +892,20 @@ function Projects() {
                 >
                   <ArrowLeft size={18} strokeWidth={1.6} />
                 </button>
+
+                <div className="projects__counter">
+                  <span>
+                    {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(totalSlides).padStart(2, "0")}
+                  </span>
+                  <span className="projects__progress" aria-hidden="true">
+                    <motion.span
+                      initial={false}
+                      animate={{ scaleX: (safeIndex + 1) / totalSlides }}
+                      transition={{ duration: 0.6, ease }}
+                    />
+                  </span>
+                </div>
 
                 <button
                   type="button"
@@ -876,149 +948,155 @@ function Projects() {
 
         {/* VISOR AMPLIADO */}
 
-        <AnimatePresence>
-          {selectedProject &&
-            selectedAgency &&
-            selectedAsset &&
-            selectedImage && (
-              <motion.div
-                className="projects__lightbox"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22 }}
-                onClick={() => setSelectedImage(null)}
-                role="presentation"
-              >
+        {createPortal(
+          <AnimatePresence>
+            {selectedProject &&
+              selectedAgency &&
+              selectedAsset &&
+              selectedImage && (
                 <motion.div
-                  className="projects__lightbox-content"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={`Galería de ${selectedProject.title}`}
-                  initial={{
-                    opacity: 0,
-                    y: 22,
-                    scale: 0.97,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    y: 12,
-                    scale: 0.98,
-                  }}
-                  transition={{
-                    duration: 0.28,
-                    ease,
-                  }}
-                  onClick={(event) => event.stopPropagation()}
+                  className="projects__lightbox"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  onClick={() => setSelectedImage(null)}
+                  role="presentation"
                 >
-                  <div className="projects__lightbox-header">
-                    <div>
-                      <span>{selectedAgency.name} · PROYECTO</span>
+                  <motion.div
+                    className="projects__lightbox-content"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`Galería de ${selectedProject.title}`}
+                    initial={{
+                      opacity: 0,
+                      y: 22,
+                      scale: 0.82,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: 12,
+                      scale: 0.98,
+                    }}
+                    transition={{
+                      duration: 0.45,
+                      ease,
+                    }}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    <div className="projects__lightbox-header">
+                      <div>
+                        <span>{selectedAgency.name} · PROYECTO</span>
 
-                      <h3>{selectedProject.title}</h3>
+                        <h3>{selectedProject.title}</h3>
+                      </div>
+
+                      <button
+                        autoFocus
+                        type="button"
+                        className="projects__lightbox-close"
+                        onClick={() => setSelectedImage(null)}
+                        aria-label="Cerrar galería"
+                      >
+                        <X size={20} />
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      className="projects__lightbox-close"
-                      onClick={() => setSelectedImage(null)}
-                      aria-label="Cerrar galería"
-                    >
-                      <X size={20} />
-                    </button>
-                  </div>
-
-                  <div className="projects__lightbox-stage">
-                    <button
-                      type="button"
-                      className="projects__lightbox-arrow projects__lightbox-arrow--left"
-                      onClick={() => moveLightbox(-1)}
-                      aria-label="Ver imagen anterior"
-                    >
-                      <ArrowLeft size={20} />
-                    </button>
-
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={selectedAsset.src}
-                        className="projects__lightbox-image"
-                        src={selectedAsset.src}
-                        alt={selectedAsset.alt}
-                        initial={{
-                          opacity: 0,
-                          scale: 0.97,
-                          filter: "blur(8px)",
-                        }}
-                        animate={{
-                          opacity: 1,
-                          scale: 1,
-                          filter: "blur(0px)",
-                        }}
-                        exit={{
-                          opacity: 0,
-                          scale: 0.97,
-                          filter: "blur(8px)",
-                        }}
-                        transition={{ duration: 0.25 }}
-                      />
-                    </AnimatePresence>
-
-                    <button
-                      type="button"
-                      className="projects__lightbox-arrow projects__lightbox-arrow--right"
-                      onClick={() => moveLightbox(1)}
-                      aria-label="Ver imagen siguiente"
-                    >
-                      <ArrowRight size={20} />
-                    </button>
-                  </div>
-
-                  <div className="projects__lightbox-info">
-                    <p>{selectedAsset.alt}</p>
-
-                    <span>
-                      {String(selectedImage.index + 1).padStart(2, "0")} /{" "}
-                      {String(selectedProject.images.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <div className="projects__lightbox-thumbnails">
-                    {selectedProject.images.map((image, index) => (
+                    <div className="projects__lightbox-stage">
                       <button
                         type="button"
-                        key={image.src}
-                        className={
-                          "projects__lightbox-thumb " +
-                          (selectedImage.index === index
-                            ? "projects__lightbox-thumb--active"
-                            : "")
-                        }
-                        onClick={() =>
-                          setSelectedImage({
-                            projectId: selectedProject.id,
-                            index,
-                          })
-                        }
-                        aria-label={`Ver imagen ${index + 1}`}
-                        aria-pressed={selectedImage.index === index}
+                        className="projects__lightbox-arrow projects__lightbox-arrow--left"
+                        onClick={() => moveLightbox(-1)}
+                        aria-label="Ver imagen anterior"
                       >
-                        <img src={image.src} alt="" loading="lazy" />
+                        <ArrowLeft size={20} />
                       </button>
-                    ))}
-                  </div>
 
-                  <div className="projects__lightbox-help">
-                    Flechas del teclado para navegar · ESC para cerrar
-                  </div>
+                      <AnimatePresence
+                        mode="popLayout"
+                        initial={false}
+                        custom={direction}
+                      >
+                        <motion.img
+                          key={selectedAsset.src}
+                          className="projects__lightbox-image"
+                          src={selectedAsset.src}
+                          alt={selectedAsset.alt}
+                          custom={direction}
+                          variants={viewerVariants}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={{ duration: 0.45, ease }}
+                          drag="x"
+                          dragConstraints={{ left: 0, right: 0 }}
+                          onDragEnd={(_, info) => {
+                            if (Math.abs(info.offset.x) > 60) {
+                              moveLightbox(info.offset.x < 0 ? 1 : -1);
+                            }
+                          }}
+                        />
+                      </AnimatePresence>
+
+                      <button
+                        type="button"
+                        className="projects__lightbox-arrow projects__lightbox-arrow--right"
+                        onClick={() => moveLightbox(1)}
+                        aria-label="Ver imagen siguiente"
+                      >
+                        <ArrowRight size={20} />
+                      </button>
+                    </div>
+
+                    <div className="projects__lightbox-info">
+                      <p>{selectedAsset.alt}</p>
+
+                      <span>
+                        {String(selectedImage.index + 1).padStart(2, "0")} /{" "}
+                        {String(selectedProject.images.length).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <div className="projects__lightbox-thumbnails">
+                      {selectedProject.images.map((image, index) => (
+                        <button
+                          type="button"
+                          key={image.src}
+                          className={
+                            "projects__lightbox-thumb " +
+                            (selectedImage.index === index
+                              ? "projects__lightbox-thumb--active"
+                              : "")
+                          }
+                          onClick={() => {
+                            setDirection(index > selectedImage.index ? 1 : -1);
+                            setSelectedImage({
+                              projectId: selectedProject.id,
+                              index,
+                            });
+                          }}
+                          aria-label={`Ver imagen ${index + 1}`}
+                          aria-pressed={selectedImage.index === index}
+                        >
+                          <img src={image.src} alt="" loading="lazy" />
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="projects__lightbox-help">
+                      Flechas del teclado para navegar · ESC para cerrar
+                    </div>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            )}
-        </AnimatePresence>
+              )}
+          </AnimatePresence>,
+          document.body,
+        )}
       </section>
     </MotionConfig>
   );

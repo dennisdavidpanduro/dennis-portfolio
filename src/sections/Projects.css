@@ -1171,6 +1171,217 @@
 }
 
 /* =========================================
+   MEJORAS: PASARELA Y VISOR
+========================================= */
+
+.projects__carousel-stage {
+  perspective: 1400px;
+}
+
+.projects__visual-card,
+.projects__visual-card:focus-visible {
+  width: 64%;
+}
+
+.projects__visual-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.projects__visual-card {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.projects__visual-card--active img {
+  animation: projectsFloat 5s ease-in-out infinite;
+}
+
+@keyframes projectsFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.projects__carousel-controls {
+  justify-content: center;
+  gap: 18px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+.projects__counter {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 70px;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 245, 243, 0.75);
+}
+
+.projects__progress {
+  display: block;
+  width: 70px;
+  height: 2px;
+  background: rgba(244, 245, 243, 0.16);
+}
+
+.projects__progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-lime, #d7f36a);
+  transform-origin: left;
+}
+
+/* Visor a pantalla completa, sin caja */
+.projects__lightbox {
+  padding: 0;
+  background: rgba(8, 13, 22, 0.97);
+}
+
+.projects__lightbox-content {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 18px clamp(12px, 3vw, 40px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.projects__lightbox-stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.projects__lightbox-image {
+  position: absolute;
+  top: 0;
+  left: 64px;
+  width: calc(100% - 128px);
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  cursor: grab;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+}
+
+.projects__lightbox-image:active {
+  cursor: grabbing;
+}
+
+.projects__lightbox-arrow--left {
+  left: 0;
+}
+.projects__lightbox-arrow--right {
+  right: 0;
+}
+.projects__lightbox-info {
+  justify-content: center;
+  text-align: center;
+}
+.projects__lightbox-info p {
+  font-size: 12px;
+}
+.projects__lightbox-thumbnails {
+  justify-content: safe center;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+.projects__lightbox-thumb:hover {
+  transform: none;
+}
+.projects__lightbox-help {
+  text-align: center;
+}
+
+@media (max-width: 550px) {
+  .projects__lightbox-image {
+    left: 0;
+    width: 100%;
+  }
+  .projects__lightbox-arrow {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+  .projects__lightbox-arrow:hover {
+    transform: none;
+  }
+  .projects__lightbox-help {
+    display: none;
+  }
+}
+
+/* =========================================
+   ANIMACIONES DE LOS TEXTOS
+========================================= */
+
+.projects__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin: -0.1em -0.08em;
+  padding: 0.1em 0.08em;
+}
+
+.projects__word > span,
+.projects__disciplines .projects__word,
+.projects__word > span:hover {
+  display: inline-block;
+}
+
+/* La descripción conserva su estilo dentro de cada palabra */
+.projects__agency-copy p .projects__word > span,
+.projects__project-description .projects__word > span {
+  color: inherit;
+}
+
+/* Línea lima que se dibuja junto a "PROYECTO" */
+.projects__project-kicker::after {
+  width: 48px;
+  height: 1px;
+  content: "";
+  background: var(--color-lime, #d7f36a);
+  transform-origin: left;
+  animation: projectsLine 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes projectsLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* El número entra girando */
+.projects__project-kicker span:last-child {
+  animation: projectsSpin 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes projectsSpin {
+  from {
+    rotate: -180deg;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+/* =========================================
    ACCESIBILIDAD
 ========================================= */
 
@@ -1181,5 +1392,14 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .projects__visual-card--active img {
+    animation: none !important;
+  }
+
+  .projects__project-kicker::after,
+  .projects__project-kicker span:last-child {
+    animation: none !important;
   }
 }
