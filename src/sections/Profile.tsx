@@ -1,4 +1,11 @@
-import { motion, type Variants } from "framer-motion";
+import {
+  motion,
+  MotionConfig,
+  useMotionValue,
+  useSpring,
+  type Variants,
+} from "framer-motion";
+import type { CSSProperties, PointerEvent } from "react";
 
 type LogoName =
   | "photoshop"
@@ -185,154 +192,212 @@ function ProgramLogo({ name }: { name: LogoName }) {
    PERFIL
 ========================================= */
 
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+// Cada línea del nombre sube desde detrás de una máscara
+const nameLines: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.14 } },
+};
+
+const lineUp: Variants = {
+  hidden: { y: "115%" },
+  visible: { y: "0%", transition: { duration: 0.9, ease } },
+};
+
+// Líneas que se dibujan de izquierda a derecha
+const drawLine: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 0.9, delay: 0.3, ease } },
+};
+
+// El punto de "Programas." cae con rebote
+const dropDot: Variants = {
+  hidden: { y: -28, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { type: "spring", stiffness: 380, damping: 10, delay: 0.45 },
+  },
+};
+
 function Profile() {
+  // Luz lima que sigue suavemente al cursor
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const glowX = useSpring(pointerX, { stiffness: 60, damping: 20 });
+  const glowY = useSpring(pointerY, { stiffness: 60, damping: 20 });
+
+  const moveGlow = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const box = event.currentTarget.getBoundingClientRect();
+    pointerX.set(event.clientX - box.left);
+    pointerY.set(event.clientY - box.top);
+  };
+
   return (
-    <section className="profile-v2" id="sobre-mi">
-      <div className="profile-v2__container">
-        {/* ENCABEZADO */}
-
+    <MotionConfig reducedMotion="user">
+      <section className="profile-v2" id="sobre-mi" onPointerMove={moveGlow}>
         <motion.div
-          className="profile-v2__eyebrow"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.8 }}
-        >
-          <span className="profile-v2__eyebrow-line" />
-          <span>Sobre mí</span>
-        </motion.div>
+          className="profile-v2__glow"
+          style={{ x: glowX, y: glowY }}
+          aria-hidden="true"
+        />
 
-        <div className="profile-v2__layout">
-          {/* PRESENTACIÓN */}
-
+        <div className="profile-v2__container">
+          {/* ENCABEZADO */}
           <motion.div
-            className="profile-v2__intro"
-            variants={staggerContainer}
+            className="profile-v2__eyebrow"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.8 }}
           >
-            <motion.span className="profile-v2__greeting" variants={fadeUp}>
-              ¡Hola! Soy
-            </motion.span>
-
-            <motion.h2 variants={fadeUp}>
-              Dennis David
-              <br />
-              <span>Panduro Pizarro.</span>
-            </motion.h2>
-
-            <motion.div className="profile-v2__profession" variants={fadeUp}>
-              <span className="profile-v2__profession-dot" />
-              DISEÑADOR GRÁFICO & DIGITAL
-            </motion.div>
-
-            <motion.div className="profile-v2__description" variants={fadeUp}>
-              <p>
-                Soy diseñador gráfico y digital con experiencia en piezas
-                publicitarias y comerciales, diseño web y{" "}
-                <strong className="profile-v2__highlight">
-                  <span>comunicación visual</span>
-
-                  <motion.span
-                    className="profile-v2__highlight-marker"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.9 }}
-                    transition={{
-                      duration: 1,
-                      delay: 0.25,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  />
-                </strong>{" "}
-                para campañas digitales.
-              </p>
-
-              <p>
-                Me interesa transformar ideas en soluciones visuales claras,
-                atractivas y coherentes con la identidad de cada marca,
-                combinando creatividad y herramientas digitales.
-              </p>
-            </motion.div>
-
-            <motion.div className="profile-v2__signature" variants={fadeUp}>
-              Creatividad con intención.
-            </motion.div>
+            <motion.span
+              className="profile-v2__eyebrow-line"
+              variants={drawLine}
+            />
+            <span>Sobre mí</span>
           </motion.div>
 
-          {/* PROGRAMAS */}
-
-          <motion.aside
-            className="profile-v2__programs"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-          >
+          <div className="profile-v2__layout">
+            {/* PRESENTACIÓN */}
             <motion.div
-              className="profile-v2__programs-heading"
-              variants={fadeUp}
-            >
-              <span>Mi entorno creativo</span>
-              <h3>
-                Programas<span>.</span>
-              </h3>
-              <p>
-                Herramientas que forman parte de mi proceso creativo y digital.
-              </p>
-            </motion.div>
-
-            <motion.div
-              className="profile-v2__programs-grid"
+              className="profile-v2__intro"
               variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
             >
-              {programs.map((program) => (
-                <motion.article
-                  className="profile-v2__program"
-                  key={program.name}
-                  variants={fadeUp}
-                >
-                  <motion.div
-                    className="profile-v2__program-icon"
-                    whileHover={{
-                      y: -6,
-                      scale: 1.12,
-                      rotate: -4,
-                    }}
-                    whileTap={{
-                      scale: 0.94,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 14,
-                    }}
-                  >
-                    <ProgramLogo name={program.logo} />
-                  </motion.div>
+              <motion.span className="profile-v2__greeting" variants={fadeUp}>
+                ¡Hola! Soy
+              </motion.span>
 
-                  <h4 className="profile-v2__program-name">{program.name}</h4>
-                </motion.article>
-              ))}
+              <motion.h2 variants={nameLines}>
+                <i className="profile-v2__line">
+                  <motion.i variants={lineUp}>Dennis David</motion.i>
+                </i>
+                <i className="profile-v2__line">
+                  <motion.i variants={lineUp}>
+                    <span>Panduro Pizarro.</span>
+                  </motion.i>
+                </i>
+              </motion.h2>
+
+              <motion.div className="profile-v2__profession" variants={fadeUp}>
+                <span className="profile-v2__profession-dot" />
+                DISEÑADOR GRÁFICO & DIGITAL
+              </motion.div>
+
+              <motion.div className="profile-v2__description" variants={fadeUp}>
+                <p>
+                  Soy diseñador gráfico y digital con experiencia en piezas
+                  publicitarias y comerciales, diseño web y{" "}
+                  <strong className="profile-v2__highlight">
+                    <span>comunicación visual</span>
+                    <motion.span
+                      className="profile-v2__highlight-marker"
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.9 }}
+                      transition={{ duration: 1, delay: 0.8, ease }}
+                    />
+                  </strong>{" "}
+                  para campañas digitales.
+                </p>
+                <p>
+                  Me interesa transformar ideas en soluciones visuales claras,
+                  atractivas y coherentes con la identidad de cada marca,
+                  combinando creatividad y herramientas digitales.
+                </p>
+              </motion.div>
+
+              <motion.div className="profile-v2__signature" variants={fadeUp}>
+                Creatividad con intención.
+                <motion.span
+                  className="profile-v2__signature-line"
+                  variants={drawLine}
+                  aria-hidden="true"
+                />
+              </motion.div>
             </motion.div>
-          </motion.aside>
+
+            {/* PROGRAMAS */}
+            <motion.aside
+              className="profile-v2__programs"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+            >
+              <motion.div
+                className="profile-v2__programs-heading"
+                variants={fadeUp}
+              >
+                <span>Mi entorno creativo</span>
+                <h3>
+                  Programas<motion.span variants={dropDot}>.</motion.span>
+                </h3>
+                <p>
+                  Herramientas que forman parte de mi proceso creativo y
+                  digital.
+                </p>
+              </motion.div>
+
+              <motion.div
+                className="profile-v2__programs-grid"
+                variants={staggerContainer}
+              >
+                {programs.map((program, index) => (
+                  <motion.article
+                    className="profile-v2__program"
+                    key={program.name}
+                    variants={fadeUp}
+                    style={{ "--i": index } as CSSProperties}
+                  >
+                    <div className="profile-v2__float">
+                      <motion.div
+                        className="profile-v2__program-icon"
+                        whileHover={{ y: -6, scale: 1.12, rotate: -4 }}
+                        whileTap={{ scale: 0.94 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 14,
+                        }}
+                      >
+                        <ProgramLogo name={program.logo} />
+                      </motion.div>
+                    </div>
+                    <h4 className="profile-v2__program-name">{program.name}</h4>
+                  </motion.article>
+                ))}
+              </motion.div>
+            </motion.aside>
+          </div>
+
+          {/* PIE */}
+          <motion.div
+            className="profile-v2__footer"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <motion.i
+              className="profile-v2__footer-line"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.2, ease }}
+              aria-hidden="true"
+            />
+            <span>DISEÑO · CREATIVIDAD · TECNOLOGÍA</span>
+            <strong>DP.</strong>
+          </motion.div>
         </div>
-
-        {/* PIE */}
-
-        <motion.div
-          className="profile-v2__footer"
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
-          <span>DISEÑO · CREATIVIDAD · TECNOLOGÍA</span>
-          <strong>DP.</strong>
-        </motion.div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }
 

@@ -3638,7 +3638,7 @@
   min-height: 680px;
   padding: 105px 0 38px;
   overflow: hidden;
-  color: #111827;
+  color: var(--color-navy);
 
   background:
     radial-gradient(
@@ -3647,7 +3647,7 @@
       transparent 25%
     ),
     radial-gradient(circle at 90% 12%, rgba(52, 68, 88, 0.07), transparent 28%),
-    linear-gradient(125deg, #f4f5f3 0%, #eef1ed 48%, #e8edf1 100%);
+    linear-gradient(125deg, var(--color-white) 0%, #eef1ed 48%, #e8edf1 100%);
 }
 
 .profile-v2__container {
@@ -3665,7 +3665,7 @@
   gap: 12px;
   margin-bottom: 64px;
 
-  color: #8995a3;
+  color: var(--color-muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.4px;
@@ -3707,7 +3707,7 @@
   display: block;
   margin-bottom: 13px;
 
-  color: #344458;
+  color: var(--color-steel);
   font-family: var(--font-heading);
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 500;
@@ -3717,7 +3717,7 @@
 .profile-v2__intro h2 {
   margin: 0;
 
-  color: #111827;
+  color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: clamp(58px, 6.3vw, 86px);
   font-weight: 700;
@@ -3730,8 +3730,8 @@
   display: inline-block;
   padding-bottom: 7px;
 
-  color: #344458;
-  background: linear-gradient(105deg, #344458 0%, #111827 95%);
+  color: var(--color-steel);
+  background: linear-gradient(105deg, var(--color-steel) 0%, var(--color-navy) 95%);
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -3748,7 +3748,7 @@
   gap: 10px;
   margin-top: 27px;
 
-  color: #111827;
+  color: var(--color-navy);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -3798,7 +3798,7 @@
   display: inline-block;
   isolation: isolate;
 
-  color: #111827;
+  color: var(--color-navy);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -3818,7 +3818,7 @@
   display: block;
   height: 0.46em;
 
-  background: #d7f36a;
+  background: var(--color-lime);
   clip-path: polygon(1% 18%, 100% 0, 98% 86%, 0 100%);
 
   transform-origin: left center;
@@ -3833,7 +3833,7 @@
   display: inline-block;
   margin-top: 24px;
 
-  color: #111827;
+  color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
@@ -3857,7 +3857,7 @@
   display: block;
   margin-bottom: 9px;
 
-  color: #8995a3;
+  color: var(--color-muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -3867,7 +3867,7 @@
 .profile-v2__programs-heading h3 {
   margin: 0;
 
-  color: #111827;
+  color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: clamp(34px, 3.7vw, 46px);
   font-weight: 700;
@@ -3883,7 +3883,7 @@
   max-width: 370px;
   margin: 13px 0 0;
 
-  color: #8995a3;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 1.8;
 }
@@ -3971,7 +3971,7 @@
   min-width: 0;
   margin: 0;
 
-  color: #202c3a;
+  color: var(--color-surface);
   font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 700;
@@ -3995,14 +3995,14 @@
 }
 
 .profile-v2__footer > span {
-  color: #8995a3;
+  color: var(--color-muted);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
 .profile-v2__footer strong {
-  color: #111827;
+  color: var(--color-navy);
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 800;
@@ -4167,4 +4167,103 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* =========================================
+   MOVIMIENTO (pegar al final de tu CSS)
+========================================= */
+
+/* Luz que sigue al cursor */
+.profile-v2__glow {
+  position: absolute;
+  z-index: -1;
+  top: -210px;
+  left: -210px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 243, 106, 0.28), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.profile-v2:hover .profile-v2__glow { opacity: 1; }
+
+/* Máscara del nombre */
+.profile-v2__line,
+.profile-v2__line > i {
+  display: block;
+  font-style: normal;
+}
+.profile-v2__line {
+  overflow: hidden;
+  margin: -0.1em -0.1em -0.08em;
+  padding: 0.1em 0.1em 0.08em;
+}
+
+.profile-v2__eyebrow-line { transform-origin: left; }
+
+/* Pulso del punto */
+.profile-v2__profession-dot::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid #a1bd3e;
+  border-radius: 50%;
+  animation: profile-pulse 2.2s ease-out infinite;
+}
+@keyframes profile-pulse {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Subrayado de la firma */
+.profile-v2__signature { position: relative; }
+.profile-v2__signature-line {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  background: #a3be45;
+  transform-origin: left;
+}
+
+.profile-v2__programs-heading h3 span { display: inline-block; }
+
+/* Iconos flotando de forma alternada */
+.profile-v2__float {
+  flex-shrink: 0;
+  animation: profile-float 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+.profile-v2__program:hover .profile-v2__float { animation-play-state: paused; }
+@keyframes profile-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.profile-v2__program-name { transition: transform 0.3s ease; }
+.profile-v2__program:hover .profile-v2__program-name { transform: translateX(5px); }
+
+/* Línea del pie */
+.profile-v2__footer {
+  position: relative;
+  border-top: 0;
+}
+.profile-v2__footer-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(17, 24, 39, 0.12);
+  transform-origin: left;
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .profile-v2__float,
+  .profile-v2__profession-dot::after { animation: none !important; }
+  .profile-v2__glow { display: none; }
 }
