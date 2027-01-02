@@ -3622,21 +3622,35 @@
 }
 
 /* =========================================
-   PROFILE EDITORIAL
-   Diseño limpio · Tipografía · Microinteracciones
+   PROFILE V2
+   Editorial · Deep Navy · Lime
 ========================================= */
 
-.profile-editorial {
+.profile-v2,
+.profile-v2 * {
+  box-sizing: border-box;
+}
+
+.profile-v2 {
   position: relative;
   isolation: isolate;
+  width: 100%;
   min-height: 680px;
   padding: 105px 0 38px;
   overflow: hidden;
-  color: var(--color-navy);
-  background: #f5f6f2;
+  color: #111827;
+
+  background:
+    radial-gradient(
+      circle at 10% 85%,
+      rgba(215, 243, 106, 0.13),
+      transparent 25%
+    ),
+    radial-gradient(circle at 90% 12%, rgba(52, 68, 88, 0.07), transparent 28%),
+    linear-gradient(125deg, #f4f5f3 0%, #eef1ed 48%, #e8edf1 100%);
 }
 
-.profile-editorial__container {
+.profile-v2__container {
   width: min(calc(100% - 90px), 1240px);
   margin-inline: auto;
 }
@@ -3645,438 +3659,354 @@
    ENCABEZADO
 ========================================= */
 
-.profile-editorial__eyebrow {
+.profile-v2__eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 64px;
-  color: var(--color-muted);
+
+  color: #8995a3;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 2.4px;
   text-transform: uppercase;
 }
 
-.profile-editorial__eyebrow-line {
-  position: relative;
+.profile-v2__eyebrow-line {
   display: block;
   width: 34px;
   height: 2px;
-  overflow: hidden;
-  background: rgba(17, 24, 39, 0.15);
-}
-
-.profile-editorial__eyebrow-line::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: #9ab43c;
-  transform: translateX(-100%);
-  animation: profileLineReveal 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border-radius: 2px;
+  background: #a3be45;
 }
 
 /* =========================================
-   DISTRIBUCIÓN
+   DISTRIBUCIÓN PRINCIPAL
 ========================================= */
 
-.profile-editorial__layout {
+.profile-v2__layout {
   display: grid;
   grid-template-columns:
     minmax(0, 1.12fr)
     minmax(0, 0.88fr);
   align-items: center;
-  gap: clamp(48px, 7vw, 92px);
+  gap: clamp(50px, 7vw, 100px);
 }
 
 /* =========================================
    PRESENTACIÓN
 ========================================= */
 
-.profile-editorial__intro {
+.profile-v2__intro {
   position: relative;
-  max-width: 690px;
+  min-width: 0;
+  max-width: 700px;
 }
 
-.profile-editorial__greeting {
+.profile-v2__greeting {
   display: block;
   margin-bottom: 13px;
-  color: var(--color-steel);
+
+  color: #344458;
   font-family: var(--font-heading);
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 500;
   letter-spacing: -1.6px;
 }
 
-.profile-editorial__intro h2 {
-  color: var(--color-navy);
+.profile-v2__intro h2 {
+  margin: 0;
+
+  color: #111827;
   font-family: var(--font-heading);
-  font-size: clamp(58px, 6.3vw, 88px);
+  font-size: clamp(58px, 6.3vw, 86px);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 0.99;
   letter-spacing: -0.085em;
   text-wrap: balance;
 }
 
-.profile-editorial__intro h2 span {
-  position: relative;
+.profile-v2__intro h2 span {
   display: inline-block;
-  padding-bottom: 8px;
-  color: var(--color-steel);
-  background: linear-gradient(
-    105deg,
-    var(--color-steel) 0%,
-    var(--color-navy) 95%
-  );
+  padding-bottom: 7px;
+
+  color: #344458;
+  background: linear-gradient(105deg, #344458 0%, #111827 95%);
+
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.profile-editorial__intro h2 span::after {
-  position: absolute;
-  right: 5px;
-  bottom: 0;
-  left: 2px;
-  height: 3px;
-  content: "";
-  background: var(--color-lime);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: profileNameLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
-}
+/* =========================================
+   ESPECIALIDAD
+========================================= */
 
-/* Especialidad */
-
-.profile-editorial__profession {
+.profile-v2__profession {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   margin-top: 27px;
-  padding: 9px 0;
-  color: var(--color-navy);
+
+  color: #111827;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
 }
 
-.profile-editorial__profession span {
+.profile-v2__profession-dot {
   position: relative;
-  width: 7px;
-  height: 7px;
+  display: block;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
+
   border-radius: 50%;
-  background: #8da532;
-  box-shadow: 0 0 0 4px rgba(215, 243, 106, 0.3);
+  background: #a1bd3e;
+  box-shadow: 0 0 0 5px rgba(215, 243, 106, 0.35);
 }
 
-/* Descripción */
+/* =========================================
+   DESCRIPCIÓN
+========================================= */
 
-.profile-editorial__description {
+.profile-v2__description {
   max-width: 565px;
-  margin-top: 23px;
+  margin-top: 25px;
 }
 
-.profile-editorial__description p {
-  margin-bottom: 15px;
-  color: var(--color-steel);
+.profile-v2__description p {
+  margin: 0 0 17px;
+
+  color: #52616a;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.9;
 }
 
-.profile-editorial__description p:first-child {
-  color: var(--color-navy);
-  font-weight: 500;
+.profile-v2__description p:last-child {
+  margin-bottom: 0;
 }
 
-.profile-editorial__description strong {
-  color: #65772e;
-  font-weight: 700;
+/* =========================================
+   PALABRA DESTACADA
+========================================= */
+
+.profile-v2__highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+
+  color: #111827;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-/* Firma */
+.profile-v2__highlight > span:first-child {
+  position: relative;
+  z-index: 2;
+}
 
-.profile-editorial__signature {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 17px;
-  color: var(--color-navy);
+.profile-v2__highlight-marker {
+  position: absolute;
+  z-index: 1;
+  right: -3px;
+  bottom: 1px;
+  left: -3px;
+
+  display: block;
+  height: 0.46em;
+
+  background: #d7f36a;
+  clip-path: polygon(1% 18%, 100% 0, 98% 86%, 0 100%);
+
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* =========================================
+   FIRMA
+========================================= */
+
+.profile-v2__signature {
+  display: inline-block;
+  margin-top: 24px;
+
+  color: #111827;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.3px;
-  transition:
-    gap 0.3s ease,
-    color 0.3s ease;
-}
-
-.profile-editorial__signature svg {
-  color: #849b36;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.profile-editorial__signature:hover {
-  gap: 15px;
-  color: #65772e;
-}
-
-.profile-editorial__signature:hover svg {
-  transform: translate(3px, -3px);
+  letter-spacing: -0.4px;
 }
 
 /* =========================================
    PROGRAMAS
 ========================================= */
 
-.profile-editorial__programs {
+.profile-v2__programs {
   min-width: 0;
-  padding-left: clamp(25px, 3.2vw, 42px);
-  border-left: 1px solid rgba(17, 24, 39, 0.15);
+  padding: 12px 0;
 }
 
-.profile-editorial__programs-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 15px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(17, 24, 39, 0.15);
+.profile-v2__programs-heading {
+  margin-bottom: 27px;
 }
 
-.profile-editorial__programs-heading > div > span {
+.profile-v2__programs-heading > span {
   display: block;
-  margin-bottom: 7px;
-  color: var(--color-muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+
+  color: #8995a3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.profile-editorial__programs-heading h3 {
-  color: var(--color-navy);
+.profile-v2__programs-heading h3 {
+  margin: 0;
+
+  color: #111827;
   font-family: var(--font-heading);
-  font-size: clamp(32px, 3.6vw, 43px);
+  font-size: clamp(34px, 3.7vw, 46px);
   font-weight: 700;
   letter-spacing: -2px;
+  line-height: 1.1;
 }
 
-.profile-editorial__programs-heading h3 span {
-  color: #8da532;
+.profile-v2__programs-heading h3 span {
+  color: #a1bd3e;
 }
 
-.profile-editorial__programs-count {
-  padding-bottom: 5px;
-  color: var(--color-muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  white-space: nowrap;
-}
+.profile-v2__programs-heading p {
+  max-width: 370px;
+  margin: 13px 0 0;
 
-.profile-editorial__programs-description {
-  max-width: 380px;
-  margin: 17px 0 19px;
-  color: var(--color-steel);
+  color: #8995a3;
   font-size: 12px;
   line-height: 1.8;
 }
 
-/* Listado de programas */
+/* =========================================
+   CUADRÍCULA DE PROGRAMAS
+========================================= */
 
-.profile-editorial__programs-grid {
+.profile-v2__programs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 17px;
-  row-gap: 0;
+  column-gap: 22px;
+  row-gap: 24px;
 }
 
-.profile-editorial__program {
-  position: relative;
+.profile-v2__program {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   min-width: 0;
-  min-height: 78px;
-  padding: 11px 5px;
-  border-bottom: 1px solid rgba(17, 24, 39, 0.12);
+  min-height: 62px;
+}
+
+/* =========================================
+   ICONOS
+========================================= */
+
+.profile-v2__program-icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+
+  cursor: default;
+  transform-origin: center;
   transition:
-    background 0.3s ease,
-    padding 0.3s ease;
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.profile-editorial__program::after {
+.profile-v2__program-icon::before {
   position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
+  z-index: -1;
+  inset: -5px;
+
   content: "";
-  background: #9ab43c;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 50%;
+  background: rgba(215, 243, 106, 0.35);
+  filter: blur(13px);
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
 }
 
-.profile-editorial__program:hover {
-  padding-left: 9px;
-  background: rgba(215, 243, 106, 0.11);
+.profile-v2__program-icon:hover::before {
+  opacity: 1;
 }
 
-.profile-editorial__program:hover::after {
-  transform: scaleX(1);
-}
-
-/* Logos */
-
-.profile-editorial__program-logo {
-  display: grid;
+.profile-v2__program-svg {
+  display: block;
   width: 43px;
   height: 43px;
+
   flex-shrink: 0;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(17, 24, 39, 0.07);
-  border-radius: 11px;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
-}
-
-.profile-editorial__program:hover .profile-editorial__program-logo {
-  transform: translateY(-2px) rotate(-4deg) scale(1.05);
-  box-shadow: 0 6px 14px rgba(17, 24, 39, 0.08);
-}
-
-.profile-editorial__program-svg {
-  display: block;
-  width: 31px;
-  height: 31px;
   overflow: visible;
+
   filter: none;
 }
 
-/* Texto */
+/* =========================================
+   NOMBRES DE LOS PROGRAMAS
+========================================= */
 
-.profile-editorial__program-info {
+.profile-v2__program-name {
   min-width: 0;
-}
+  margin: 0;
 
-.profile-editorial__program-info h4 {
-  margin-bottom: 4px;
-  color: var(--color-navy);
+  color: #202c3a;
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.25px;
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.profile-editorial__program-info span {
-  display: block;
-  color: var(--color-muted);
-  font-size: 9px;
-  line-height: 1.4;
-}
-
-.profile-editorial__program:hover .profile-editorial__program-info h4 {
-  color: #65772e;
-  transform: translateX(2px);
-}
-
-/* Flecha */
-
-.profile-editorial__program-arrow {
-  position: absolute;
-  top: 10px;
-  right: 4px;
-  color: #849b36;
-  opacity: 0;
-  transform: translate(-3px, 3px);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-.profile-editorial__program:hover .profile-editorial__program-arrow {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-/* Pie de programas */
-
-.profile-editorial__programs-footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 14px;
-}
-
-.profile-editorial__programs-footer > span {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #8da532;
-}
-
-.profile-editorial__programs-footer p {
-  color: var(--color-muted);
-  font-size: 10px;
-  line-height: 1.5;
+  letter-spacing: -0.35px;
+  line-height: 1.35;
 }
 
 /* =========================================
    PIE DE SECCIÓN
 ========================================= */
 
-.profile-editorial__footer {
+.profile-v2__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 78px;
+
+  margin-top: 80px;
   padding-top: 18px;
-  border-top: 1px solid rgba(17, 24, 39, 0.14);
+
+  border-top: 1px solid rgba(17, 24, 39, 0.12);
 }
 
-.profile-editorial__footer > span {
-  color: var(--color-muted);
+.profile-v2__footer > span {
+  color: #8995a3;
   font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  transition: color 0.3s ease;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-.profile-editorial__footer:hover > span {
-  color: var(--color-navy);
-}
-
-.profile-editorial__footer strong {
-  color: var(--color-navy);
+.profile-v2__footer strong {
+  color: #111827;
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -1px;
-}
-
-/* =========================================
-   ANIMACIONES
-========================================= */
-
-@keyframes profileLineReveal {
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes profileNameLine {
-  to {
-    transform: scaleX(1);
-  }
 }
 
 /* =========================================
@@ -4084,33 +4014,30 @@
 ========================================= */
 
 @media (max-width: 950px) {
-  .profile-editorial {
+  .profile-v2 {
     padding: 90px 0 35px;
   }
 
-  .profile-editorial__container {
+  .profile-v2__container {
     width: min(calc(100% - 60px), 760px);
   }
 
-  .profile-editorial__layout {
+  .profile-v2__layout {
     grid-template-columns: 1fr;
-    gap: 52px;
+    gap: 55px;
   }
 
-  .profile-editorial__intro {
+  .profile-v2__intro {
     max-width: 720px;
   }
 
-  .profile-editorial__programs {
+  .profile-v2__programs {
     width: 100%;
     max-width: 680px;
-    margin-inline: auto;
-    padding-left: 0;
-    border-left: 0;
   }
 
-  .profile-editorial__footer {
-    margin-top: 60px;
+  .profile-v2__footer {
+    margin-top: 65px;
   }
 }
 
@@ -4119,112 +4046,112 @@
 ========================================= */
 
 @media (max-width: 650px) {
-  .profile-editorial {
+  .profile-v2 {
     min-height: auto;
-    padding: 75px 0 28px;
+    padding: 78px 0 30px;
   }
 
-  .profile-editorial__container {
+  .profile-v2__container {
     width: calc(100% - 40px);
   }
 
-  .profile-editorial__eyebrow {
+  .profile-v2__eyebrow {
     margin-bottom: 42px;
     font-size: 9px;
   }
 
-  .profile-editorial__greeting {
+  .profile-v2__layout {
+    gap: 45px;
+  }
+
+  .profile-v2__greeting {
     font-size: 25px;
   }
 
-  .profile-editorial__intro h2 {
-    font-size: clamp(47px, 10.5vw, 66px);
+  .profile-v2__intro h2 {
+    font-size: clamp(46px, 10.5vw, 66px);
+    letter-spacing: -0.075em;
     overflow-wrap: anywhere;
   }
 
-  .profile-editorial__profession {
-    margin-top: 21px;
-    font-size: 8px;
+  .profile-v2__profession {
+    margin-top: 22px;
+    font-size: 9px;
     letter-spacing: 0.9px;
   }
 
-  .profile-editorial__description {
-    margin-top: 20px;
+  .profile-v2__description {
+    margin-top: 21px;
   }
 
-  .profile-editorial__description p {
+  .profile-v2__description p {
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.85;
   }
 
-  .profile-editorial__layout {
-    gap: 42px;
+  .profile-v2__signature {
+    margin-top: 20px;
+    font-size: 15px;
   }
 
-  .profile-editorial__programs-heading h3 {
-    font-size: 30px;
+  .profile-v2__programs-heading h3 {
+    font-size: 33px;
   }
 
-  .profile-editorial__programs-count {
-    font-size: 8px;
+  .profile-v2__programs-grid {
+    column-gap: 12px;
+    row-gap: 20px;
   }
 
-  .profile-editorial__programs-grid {
-    column-gap: 9px;
+  .profile-v2__program {
+    gap: 9px;
+    min-height: 55px;
   }
 
-  .profile-editorial__program {
-    min-height: 70px;
-    gap: 8px;
-    padding-inline: 2px;
+  .profile-v2__program-icon {
+    width: 40px;
+    height: 40px;
   }
 
-  .profile-editorial__program:hover {
-    padding-left: 5px;
+  .profile-v2__program-svg {
+    width: 36px;
+    height: 36px;
   }
 
-  .profile-editorial__program-logo {
-    width: 37px;
-    height: 37px;
-    border-radius: 9px;
+  .profile-v2__program-name {
+    font-size: 11px;
   }
 
-  .profile-editorial__program-svg {
-    width: 27px;
-    height: 27px;
+  .profile-v2__footer {
+    margin-top: 55px;
   }
 
-  .profile-editorial__program-info h4 {
-    font-size: 10px;
-  }
-
-  .profile-editorial__program-info span {
-    font-size: 8px;
-  }
-
-  .profile-editorial__footer {
-    margin-top: 53px;
-  }
-
-  .profile-editorial__footer > span {
+  .profile-v2__footer > span {
     font-size: 8px;
     letter-spacing: 1px;
   }
 }
 
-/* Móviles pequeños */
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
 
 @media (max-width: 370px) {
-  .profile-editorial__programs-grid {
+  .profile-v2__container {
+    width: calc(100% - 32px);
+  }
+
+  .profile-v2__intro h2 {
+    font-size: 43px;
+  }
+
+  .profile-v2__programs-grid {
     grid-template-columns: 1fr;
+    row-gap: 17px;
   }
 
-  .profile-editorial__intro h2 {
-    font-size: 45px;
-  }
-
-  .profile-editorial__program {
-    min-height: 66px;
+  .profile-v2__program {
+    min-height: 48px;
   }
 }
 
@@ -4233,16 +4160,11 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .profile-editorial__eyebrow-line::after,
-  .profile-editorial__intro h2 span::after {
-    animation: none !important;
-    transform: scaleX(1);
-  }
-
-  .profile-editorial *,
-  .profile-editorial *::before,
-  .profile-editorial *::after {
+  .profile-v2 *,
+  .profile-v2 *::before,
+  .profile-v2 *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

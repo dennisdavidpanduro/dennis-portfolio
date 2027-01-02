@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
 
 type LogoName =
   | "photoshop"
@@ -11,48 +10,61 @@ type LogoName =
 
 type Program = {
   name: string;
-  category: string;
   logo: LogoName;
 };
 
 const programs: Program[] = [
-  {
-    name: "Photoshop",
-    category: "Edición y composición",
-    logo: "photoshop",
-  },
-  {
-    name: "Illustrator",
-    category: "Diseño vectorial",
-    logo: "illustrator",
-  },
-  {
-    name: "Figma",
-    category: "Diseño de interfaces",
-    logo: "figma",
-  },
-  {
-    name: "After Effects",
-    category: "Motion graphics",
-    logo: "after-effects",
-  },
-  {
-    name: "Premiere Pro",
-    category: "Edición de video",
-    logo: "premiere",
-  },
-  {
-    name: "Visual Studio Code",
-    category: "Editor de código",
-    logo: "vscode",
-  },
+  { name: "Photoshop", logo: "photoshop" },
+  { name: "Illustrator", logo: "illustrator" },
+  { name: "Figma", logo: "figma" },
+  { name: "After Effects", logo: "after-effects" },
+  { name: "Premiere Pro", logo: "premiere" },
+  { name: "Visual Studio Code", logo: "vscode" },
 ];
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 34,
+    filter: "blur(6px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const staggerContainer: Variants = {
+  hidden: {
+    opacity: 1,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.13,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+/* =========================================
+   LOGOTIPOS ORIGINALES
+========================================= */
 
 function ProgramLogo({ name }: { name: LogoName }) {
   const common = {
     viewBox: "0 0 128 128",
     xmlns: "http://www.w3.org/2000/svg",
-    className: "profile-editorial__program-svg",
+    className: "profile-v2__program-svg",
     "aria-hidden": true as const,
   };
 
@@ -135,7 +147,7 @@ function ProgramLogo({ name }: { name: LogoName }) {
       return (
         <svg {...common}>
           <mask
-            id="vscode-logo-mask"
+            id="profile-v2-vscode-mask"
             width="128"
             height="128"
             x="0"
@@ -150,14 +162,14 @@ function ProgramLogo({ name }: { name: LogoName }) {
             />
           </mask>
 
-          <g mask="url(#vscode-logo-mask)">
+          <g mask="url(#profile-v2-vscode-mask)">
             <path
               fill="#0065A9"
               d="M123.471 13.82 97.097 1.12A7.973 7.973 0 0 0 88 2.668L1.662 81.387a5.333 5.333 0 0 0 .006 7.887l7.052 6.411a5.333 5.333 0 0 0 6.811.303l103.971-78.875c3.488-2.646 8.498-.158 8.498 4.22v-.306a8.001 8.001 0 0 0-4.529-7.208Z"
             />
             <path
               fill="#007ACC"
-              d="m123.471 114.181-26.374 12.698A7.973 7.973 0 0 1 88 125.333L1.662 46.613a5.333 5.333 0 0 1 .006-7.887l7.052-6.411a5.333 5.333 0 0 1 6.811-.303l103.971 78.874c3.488 2.647 8.498.159 8.498-4.219v.306a8.001 8.001 0 0 1-4.529 7.208Z"
+              d="m123.471 114.181-26.374 12.698A7.973 7.973 0 0 1 88 125.333L1.662 46.613a5.333 5.333 0 0 1 .006-7.887l7.052-6.411a5.333 5.333 0 0 1 6.811-.303l103.971 78.874c3.488 2.647 8.498.159 8.498-4.219v.306a8.001 8.001 0 0 0-4.529 7.208Z"
             />
             <path
               fill="#1F9CF0"
@@ -169,176 +181,152 @@ function ProgramLogo({ name }: { name: LogoName }) {
   }
 }
 
+/* =========================================
+   PERFIL
+========================================= */
+
 function Profile() {
   return (
-    <section className="profile-editorial" id="sobre-mi">
-      <div className="profile-editorial__container">
+    <section className="profile-v2" id="sobre-mi">
+      <div className="profile-v2__container">
+        {/* ENCABEZADO */}
+
         <motion.div
-          className="profile-editorial__eyebrow"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.6 }}
+          className="profile-v2__eyebrow"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.8 }}
         >
-          <span className="profile-editorial__eyebrow-line" />
+          <span className="profile-v2__eyebrow-line" />
           <span>Sobre mí</span>
         </motion.div>
 
-        <div className="profile-editorial__layout">
+        <div className="profile-v2__layout">
           {/* PRESENTACIÓN */}
 
           <motion.div
-            className="profile-editorial__intro"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            className="profile-v2__intro"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.span
-              className="profile-editorial__greeting"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.12, duration: 0.55 }}
-            >
+            <motion.span className="profile-v2__greeting" variants={fadeUp}>
               ¡Hola! Soy
             </motion.span>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                delay: 0.2,
-                duration: 0.75,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
+            <motion.h2 variants={fadeUp}>
               Dennis David
               <br />
               <span>Panduro Pizarro.</span>
             </motion.h2>
 
-            <motion.div
-              className="profile-editorial__profession"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.32, duration: 0.55 }}
-            >
-              <span />
+            <motion.div className="profile-v2__profession" variants={fadeUp}>
+              <span className="profile-v2__profession-dot" />
               DISEÑADOR GRÁFICO & DIGITAL
             </motion.div>
 
-            <motion.div
-              className="profile-editorial__description"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.65 }}
-            >
+            <motion.div className="profile-v2__description" variants={fadeUp}>
               <p>
-                Me interesa transformar ideas en soluciones visuales que
-                comuniquen, conecten y generen impacto. Combino
-                <strong> diseño gráfico</strong>, creatividad y herramientas
-                digitales para desarrollar piezas y experiencias visuales.
+                Soy diseñador gráfico y digital con experiencia en piezas
+                publicitarias y comerciales, diseño web y{" "}
+                <strong className="profile-v2__highlight">
+                  <span>comunicación visual</span>
+
+                  <motion.span
+                    className="profile-v2__highlight-marker"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.9 }}
+                    transition={{
+                      duration: 1,
+                      delay: 0.25,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  />
+                </strong>{" "}
+                para campañas digitales.
               </p>
 
               <p>
-                Disfruto explorar nuevas formas de comunicar, trabajar en
-                proyectos digitales y seguir ampliando mis conocimientos en
-                diseño, tecnología y desarrollo web.
+                Me interesa transformar ideas en soluciones visuales claras,
+                atractivas y coherentes con la identidad de cada marca,
+                combinando creatividad y herramientas digitales.
               </p>
             </motion.div>
 
-            <motion.div
-              className="profile-editorial__signature"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.52, duration: 0.55 }}
-            >
-              <span>Creatividad con intención.</span>
-              <ArrowUpRight size={18} />
+            <motion.div className="profile-v2__signature" variants={fadeUp}>
+              Creatividad con intención.
             </motion.div>
           </motion.div>
 
           {/* PROGRAMAS */}
 
           <motion.aside
-            className="profile-editorial__programs"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="profile-v2__programs"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
           >
-            <div className="profile-editorial__programs-heading">
-              <div>
-                <span>Mi entorno creativo</span>
-                <h3>
-                  Programas<span>.</span>
-                </h3>
-              </div>
-            </div>
+            <motion.div
+              className="profile-v2__programs-heading"
+              variants={fadeUp}
+            >
+              <span>Mi entorno creativo</span>
+              <h3>
+                Programas<span>.</span>
+              </h3>
+              <p>
+                Herramientas que forman parte de mi proceso creativo y digital.
+              </p>
+            </motion.div>
 
-            <p className="profile-editorial__programs-description">
-              Herramientas que utilizo en mis procesos de diseño y creación
-              digital.
-            </p>
-
-            <div className="profile-editorial__programs-grid">
-              {programs.map((program, index) => (
+            <motion.div
+              className="profile-v2__programs-grid"
+              variants={staggerContainer}
+            >
+              {programs.map((program) => (
                 <motion.article
-                  className="profile-editorial__program"
+                  className="profile-v2__program"
                   key={program.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.12 + index * 0.065,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ x: 5 }}
-                  whileTap={{ scale: 0.99 }}
+                  variants={fadeUp}
                 >
-                  <div className="profile-editorial__program-logo">
+                  <motion.div
+                    className="profile-v2__program-icon"
+                    whileHover={{
+                      y: -6,
+                      scale: 1.12,
+                      rotate: -4,
+                    }}
+                    whileTap={{
+                      scale: 0.94,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 14,
+                    }}
+                  >
                     <ProgramLogo name={program.logo} />
-                  </div>
+                  </motion.div>
 
-                  <div className="profile-editorial__program-info">
-                    <h4>{program.name}</h4>
-                    <span>{program.category}</span>
-                  </div>
-
-                  <ArrowUpRight
-                    className="profile-editorial__program-arrow"
-                    size={16}
-                  />
+                  <h4 className="profile-v2__program-name">{program.name}</h4>
                 </motion.article>
               ))}
-            </div>
-
-            <div className="profile-editorial__programs-footer">
-              <span />
-              <p>Siempre aprendiendo y explorando nuevas herramientas.</p>
-            </div>
+            </motion.div>
           </motion.aside>
         </div>
 
+        {/* PIE */}
+
         <motion.div
-          className="profile-editorial__footer"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          className="profile-v2__footer"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
         >
           <span>DISEÑO · CREATIVIDAD · TECNOLOGÍA</span>
           <strong>DP.</strong>
